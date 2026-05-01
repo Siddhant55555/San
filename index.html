@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sangam</title>
+  <style>
+    :root{--bg:#060608;--card:#101114;--ink:#f7f7f8;--muted:#a6a8b3;--accent:#ff5a6b;--accent-2:#ff8a95;--border:#26272e;--shadow:0 22px 60px rgba(0,0,0,.35)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+      radial-gradient(circle at top left, rgba(255,90,107,.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(255,138,149,.10), transparent 24%),
+      linear-gradient(180deg, #050507, #090a0f 55%, #0e0f14);color:var(--ink)}
+    .wrap{max-width:1240px;margin:0 auto;padding:20px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(16,17,20,.96), rgba(11,12,16,.98));border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
+    .pad{padding:20px}
+    h1{font-size:clamp(2.4rem,5vw,4.8rem);line-height:.95;margin:.4rem 0 1rem}
+    h2{margin:0 0 12px;font-size:1.4rem}
+    p{line-height:1.6;color:var(--muted)}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,90,107,.10);border:1px solid rgba(255,90,107,.25);font-size:.82rem;font-weight:600;color:#ffd8dc}
+    .grid{display:grid;gap:14px}
+    .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .list{display:grid;gap:10px}
+    .item{padding:16px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.02)}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .brand{font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--ink);font-weight:700;text-decoration:none}
+    .btn.primary{background:linear-gradient(135deg, var(--accent), #ff7a86);border-color:rgba(255,90,107,.6);color:#140608}
+    .btn.soft{background:rgba(255,90,107,.10);border-color:rgba(255,90,107,.28);color:#ffd3d8}
+    .hero-box{display:grid;gap:14px}
+    .search{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    select,input,textarea{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:#0b0c10;color:var(--ink);font:inherit}
+    .section{margin-top:22px}
+    .bar{display:flex;flex-wrap:wrap;gap:10px}
+    .muted{color:var(--muted)}
+    .meta{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .tag{font-size:.75rem;padding:7px 10px;border-radius:999px;background:rgba(255,90,107,.08);border:1px solid rgba(255,90,107,.15);color:#ffd7db}
+    .title-row{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .kpi{padding:18px}
+    .kpi b{font-size:1.8rem;display:block}
+    .footer{padding:28px 0 10px;color:var(--muted);font-size:.92rem}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
+    .overlay.show{display:flex}
+    .modal{max-width:420px;width:100%;background:linear-gradient(180deg, #111218, #0b0c10);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:20px;text-align:center}
+    .qr-box{width:280px;height:280px;display:grid;place-items:center;background:#fff;border-radius:16px;border:10px solid #fff}
+    .qr-link{display:block;padding:18px 16px;border:1px dashed rgba(255,90,107,.35);border-radius:16px;background:#0b0c10;color:var(--ink);word-break:break-all;text-decoration:none;font-weight:700}
+    .qr-wrap{display:grid;justify-items:center;gap:10px}
+    .qr-note{font-size:.9rem;color:var(--muted);max-width:34ch;margin:0 auto}
+    .modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+    .close-x{position:absolute;top:16px;right:18px;border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:var(--muted)}
+    .hero .card,.kpi,.item,.pad,.title-row,.search{backdrop-filter:blur(12px)}
+    h1,h2,.brand{letter-spacing:-.04em}
+    .muted,p,.footer{color:var(--muted)}
+    .modal-wrap{position:relative}
+    @media (max-width: 980px){.hero,.search,.kpis,.three,.two{grid-template-columns:1fr}.wrap{padding:14px}.topbar{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="brand">Sangam</div>
+      <div class="muted">Discover, book, and grow live music experiences.</div>
+    </div>
+    <div class="bar">
+      <span class="pill">India-first marketplace</span>
+      <a class="btn" href="#artists">Browse artists</a>
+      <a class="btn soft" href="artists.html">Open artists page</a>
+      <a class="btn primary" href="#inquiry">Send inquiry</a>
+      <button class="btn soft" onclick="openQrModal()">Open QR</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-box">
+      <span class="pill">Verified artists, venues, gigs, and reviews</span>
+      <h1>The marketplace for live music in India.</h1>
+      <p>Search wedding singers, DJs, Sufi performers, indie bands, and music-friendly venues across Delhi NCR, Mumbai, Bengaluru, Pune, and Chandigarh.</p>
+      <div class="search card pad">
+        <select id="city"><option value="All">All cities</option><option>Delhi</option><option>Mumbai</option><option>Bengaluru</option><option>Pune</option><option>Gurgaon</option></select>
+        <select id="category"><option value="All">All categories</option><option>Artist</option><option>Venue</option><option>Gig</option></select>
+        <select id="instrument"><option value="All">All instruments</option><option>Guitar</option><option>Sitar</option><option>Tabla</option><option>Piano</option><option>Saxophone</option><option>Violin</option><option>Flute</option><option>Drums</option></select>
+        <select id="budget"><option value="All">All budgets</option><option>Up to ₹50k</option><option>Up to ₹1L</option><option>Up to ₹2L</option></select>
+        <button class="btn primary" onclick="render()">Search</button>
+      </div>
+    </div>
+    <div class="card pad">
+      <h2>Why trust Sangam</h2>
+      <div class="list">
+        <div class="item">Verified profiles, ratings, and review-driven discovery</div>
+        <div class="item">Booking inquiry workflow for artists and venues</div>
+        <div class="item">Comparison and favorites for shortlisting fast</div>
+        <div class="item">Built for weddings, private events, lounges, and corporate gigs</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="kpis">
+      <div class="card kpi"><b>20+</b><span class="muted">artists</span></div>
+      <div class="card kpi"><b>10+</b><span class="muted">venues</span></div>
+      <div class="card kpi"><b>20+</b><span class="muted">gigs</span></div>
+      <div class="card kpi"><b>40+</b><span class="muted">reviews</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="title-row"><div><h2>Featured categories</h2><div class="muted">Discovery designed for India’s live music economy.</div></div></div>
+    <div class="grid three">
+      <div class="card pad">Wedding singers</div>
+      <div class="card pad">Punjabi DJs</div>
+      <div class="card pad">Sufi performers</div>
+      <div class="card pad">Indie bands</div>
+      <div class="card pad">Music venues</div>
+      <div class="card pad">Corporate acts</div>
+    </div>
+  </section>
+
+  <section class="section" id="artists">
+    <div class="title-row"><div><h2>Trending artists</h2><div class="muted">Verified, reviewed, and ready to book.</div></div></div>
+    <div class="grid two" id="artistGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="title-row"><div><h2>Featured venues</h2><div class="muted">Music-friendly spaces with strong ambience and stage support.</div></div></div>
+    <div class="grid two" id="venueGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="title-row"><div><h2>Upcoming gigs</h2><div class="muted">City-first live experiences that feel local and timely.</div></div></div>
+    <div class="grid two" id="gigGrid"></div>
+  </section>
+
+  <section class="section" id="inquiry">
+    <div class="title-row"><div><h2>Booking inquiry</h2><div class="muted">A simple form to create a local lead.</div></div></div>
+    <div class="card pad">
+      <div class="grid two">
+        <input placeholder="Name" id="name" />
+        <input placeholder="Email" id="email" />
+        <input placeholder="Phone" id="phone" />
+        <input placeholder="Event type" id="eventType" value="Wedding" />
+        <input placeholder="City" id="eventCity" value="Delhi" />
+        <input placeholder="Budget" id="eventBudget" value="80000" />
+      </div>
+      <textarea placeholder="Tell us about your event..." id="notes" style="margin-top:10px;height:120px"></textarea>
+      <div style="margin-top:12px"><button class="btn primary" onclick="saveInquiry()">Send inquiry</button></div>
+    </div>
+  </section>
+
+  <section class="footer">
+    Open this on desktop or on your phone using the local network URL printed by Local.py.
+  </section>
+</div>
+
+<div class="overlay" id="qrOverlay" onclick="closeQrModal(event)">
+  <div class="modal-wrap">
+    <button class="close-x" onclick="hideQrModal()" aria-label="Close">✕</button>
+    <div class="modal">
+      <h2 style="margin-top:0">Scan to open on phone</h2>
+      <p id="qrText" class="muted">Loading QR code...</p>
+      <div class="qr-wrap">
+        <a id="qrImage" class="qr-link" href="#" target="_blank" rel="noreferrer">Loading link...</a>
+        <p class="qr-note">If QR scanning keeps failing, tap the link above or copy it below.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary" id="qrOpenLink" href="#" target="_blank" rel="noreferrer">Open link</a>
+        <button class="btn soft" onclick="sendToPhone()">Send to phone</button>
+        <button class="btn soft" onclick="copyCurrentLink()">Copy link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const artists = [
+    ["Aarav Sufi Collective","Delhi","Sufi, Fusion","₹45,000 - ₹90,000","4.8★","Best for weddings, Sufi specialist","Sitar","Hindi, Urdu","Sufi Nights, Wedding Serenity"],
+    ["Naina Kapoor Live","Gurgaon","Bollywood, Acoustic","₹30,000 - ₹70,000","4.7★","Wedding-ready, classy","Guitar","Hindi, English","Acoustic Evenings, Private Events"],
+    ["DJ Kabir Vibe","Delhi","Punjabi, Bollywood, EDM","₹40,000 - ₹1,20,000","4.9★","High energy, crowd control","Drums","Hindi, Punjabi","Club Sets, College Fests"],
+    ["The Monsoon Echoes","Bengaluru","Indie, Rock","₹60,000 - ₹1,50,000","4.8★","Indie band, festival pick","Piano","English","Festival Sets, Campus Shows"],
+    ["Simran Noor","Mumbai","Acoustic, Bollywood","₹25,000 - ₹60,000","4.4★","Acoustic mood, private events","Violin","Hindi, English","House Concerts, Candlelight Sets"],
+    ["Rishi Saxena","Pune","Jazz, Soul","₹35,000 - ₹85,000","4.6★","Lounge-friendly, elegant","Saxophone","English","Jazz Lounges, Dinner Events"]
+  ];
+  const venues = [
+    ["The Rooftop Affair","Mumbai","Premium rooftop lounge with live jazz and acoustic nights."],
+    ["Saffron House","Gurgaon","Wedding lawn and banquet with stage support."],
+    ["Blue Birch Cafe","Bengaluru","Intimate cafe performance corner."],
+    ["The Grand Sangeet Hall","Delhi","Premium event hall for large celebrations."],
+    ["Monsoon Deck","Pune","Riverside rooftop for music-led gatherings."],
+    ["Jalsa Courtyard","Chandigarh","Boutique venue for private events."]
+  ];
+  const gigs = [
+    ["Aarav Sufi Collective live at The Grand Sangeet Hall","Delhi","Sufi","₹60,000","2026-05-10"],
+    ["DJ Kabir Vibe live at Saffron House","Gurgaon","Punjabi","₹95,000","2026-05-12"],
+    ["The Monsoon Echoes live at Blue Birch Cafe","Bengaluru","Indie","₹80,000","2026-05-16"],
+    ["Rishi Saxena live at The Rooftop Affair","Mumbai","Jazz","₹55,000","2026-05-18"]
+  ];
+  function card(title, body, meta){
+    return `<div class="card pad"><div class="meta"><strong>${title}</strong><span>${meta||""}</span></div><p>${body}</p></div>`;
+  }
+  function matchesArtistFilters(artist) {
+    const city = document.getElementById("city").value;
+    const category = document.getElementById("category").value;
+    const instrument = document.getElementById("instrument").value;
+    const budget = document.getElementById("budget").value;
+    if (city !== "All" && artist[1] !== city) return false;
+    if (category !== "All" && category !== "Artist") return false;
+    if (instrument !== "All" && artist[6] !== instrument) return false;
+    if (budget === "All") return true;
+    if (budget === "Up to ₹50k") {
+      return artist[3].includes("₹25,000") || artist[3].includes("₹30,000") || artist[3].includes("₹35,000") || artist[3].includes("₹40,000") || artist[3].includes("₹45,000");
+    }
+    if (budget === "Up to ₹1L") {
+      return !artist[3].includes("₹1,20,000") && !artist[3].includes("₹1,50,000");
+    }
+    return true;
+  }
+  function render(){
+    const filteredArtists = artists.filter(matchesArtistFilters);
+    document.getElementById("artistGrid").innerHTML = filteredArtists.map(a => {
+      const [name, city, genres, price, rating, note, instrument, languages, eventTypes] = a;
+      return `<div class="card pad">
+        <div class="meta"><strong>${name}</strong><span>${price} | ${rating}</span></div>
+        <p>${genres} • ${city} • Instrument: ${instrument}</p>
+        <div class="tags">
+          <span class="tag">${languages}</span>
+          <span class="tag">${eventTypes}</span>
+          <span class="tag">${note}</span>
+        </div>
+      </div>`;
+    }).join("");
+    document.getElementById("venueGrid").innerHTML = venues.map(v => card(v[0], v[2], v[1])).join("");
+    document.getElementById("gigGrid").innerHTML = gigs.map(g => card(g[0], `${g[2]} • ${g[4]}`, `${g[1]} | ${g[3]}`)).join("");
+  }
+  function saveInquiry(){
+    alert("Inquiry saved locally in this browser demo.");
+  }
+
+  function currentSiteUrl() {
+    return window.location.origin + window.location.pathname;
+  }
+
+  function openQrModal() {
+    const url = currentSiteUrl();
+    const qrHost = document.getElementById("qrImage");
+    qrHost.href = url;
+    qrHost.textContent = url;
+    document.getElementById("qrText").textContent = url;
+    document.getElementById("qrOpenLink").href = url;
+    document.getElementById("qrOverlay").classList.add("show");
+  }
+
+  function hideQrModal() {
+    document.getElementById("qrOverlay").classList.remove("show");
+  }
+
+  function closeQrModal(event) {
+    if (event.target.id === "qrOverlay") hideQrModal();
+  }
+
+  async function copyCurrentLink() {
+    try {
+      await navigator.clipboard.writeText(currentSiteUrl());
+      alert("Link copied");
+    } catch (e) {
+      alert("Could not copy the link.");
+    }
+  }
+
+  async function sendToPhone() {
+    const url = currentSiteUrl();
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "Sangam",
+          text: "Open Sangam on your phone",
+          url,
+        });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      alert("Sharing is not supported here, so the link was copied instead.");
+    } catch (e) {
+      alert("Could not share the link.");
+    }
+  }
+  render();
+</script>
+</body>
+</html>
